@@ -1,0 +1,177 @@
+# AI缓存清理工具配置文件
+
+# 扫描配置
+scan:
+  default_drives:
+    - C:
+  scan_all_drives: false
+  exclude_system_directories:
+    - "C:\\Windows"
+    - "C:\\Program Files"
+    - "C:\\Program Files (x86)"
+  
+# AI软件目录
+ai_software:
+  stable_diffusion:
+    name: "Stable Diffusion"
+    paths:
+      - "%USERPROFILE%\\.stable-diffusion-webui"
+      - "%USERPROFILE%\\.automatic1111"
+      - "%USERPROFILE%\\ComfyUI"
+      - "%LOCALAPPDATA%\\ComfyUI"
+    cache_extensions:
+      - ".cache"
+      - ".tmp"
+      - ".temp"
+      - ".log"
+      - ".jsonl"
+    protect_extensions:
+      - ".safetensors"
+      - ".ckpt"
+      - ".pt"
+      - ".pth"
+      - ".onnx"
+  
+  ollama:
+    name: "Ollama"
+    paths:
+      - "%USERPROFILE%\\.ollama"
+      - "%LOCALAPPDATA%\\Ollama"
+    cache_extensions:
+      - ".cache"
+      - ".tmp"
+      - ".log"
+    protect_extensions:
+      - ".gguf"
+      - ".bin"
+  
+  lm_studio:
+    name: "LM Studio"
+    paths:
+      - "%USERPROFILE%\\.lm-studio"
+      - "%APPDATA%\\LM Studio"
+    cache_extensions:
+      - ".cache"
+      - ".tmp"
+      - ".log"
+    protect_extensions:
+      - ".gguf"
+      - ".bin"
+      - ".safetensors"
+  
+  doubao:
+    name: "豆包"
+    paths:
+      - "%APPDATA%\\Doubao"
+      - "%LOCALAPPDATA%\\Doubao"
+    cache_extensions:
+      - ".cache"
+      - ".tmp"
+      - ".log"
+  
+  wenxin:
+    name: "文心一言"
+    paths:
+      - "%APPDATA%\\wenxin"
+      - "%LOCALAPPDATA%\\wenxin"
+    cache_extensions:
+      - ".cache"
+      - ".tmp"
+      - ".log"
+  
+  sparkdesk:
+    name: "讯飞星火"
+    paths:
+      - "%APPDATA%\\SparkDesk"
+      - "%LOCALAPPDATA%\\SparkDesk"
+    cache_extensions:
+      - ".cache"
+      - ".tmp"
+      - ".log"
+  
+  jianying:
+    name: "剪映"
+    paths:
+      - "%USERPROFILE%\\AppData\\Local\\JianyingPro"
+      - "%APPDATA%\\JianyingPro"
+    cache_extensions:
+      - ".cache"
+      - ".tmp"
+      - ".log"
+      - ".prproj"
+
+# 文件分类
+file_categories:
+  ai_painting_cache:
+    name: "AI绘画缓存"
+    extensions:
+      - ".cache"
+      - ".tmp"
+      - ".temp"
+    keywords:
+      - "cache"
+      - "temp"
+      - "output"
+  
+  model_temp:
+    name: "大模型临时缓存"
+    extensions:
+      - ".tmp"
+      - ".temp"
+      - ".cache"
+    keywords:
+      - "session"
+      - "temp"
+      - "inference"
+  
+  logs:
+    name: "日志文件"
+    extensions:
+      - ".log"
+      - ".txt"
+    keywords:
+      - "log"
+      - "error"
+      - "debug"
+  
+  thumbnails:
+    name: "缩略图缓存"
+    extensions:
+      - ".jpg"
+      - ".png"
+      - ".webp"
+    keywords:
+      - "thumb"
+      - "preview"
+      - "cache"
+  
+  install_residual:
+    name: "安装包残留"
+    keywords:
+      - "backup"
+      - "old"
+      - "update"
+  
+  temp_files:
+    name: "冗余临时文件"
+    extensions:
+      - ".tmp"
+      - ".temp"
+      - ".swp"
+
+# 白名单
+whitelist:
+  paths: []
+  extensions: []
+  keywords: []
+
+# 定时任务
+schedule:
+  enabled: false
+  interval: "weekly"
+  threshold_gb: 10
+
+# 界面配置
+ui:
+  theme: "light"
+  language: "zh_CN"

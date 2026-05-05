@@ -1,0 +1,28 @@
+@echo off
+chcp 65001 >nul
+title AI缓存清理工具 - 手动诊断
+cls
+
+echo ========================================
+echo    手动诊断模式
+echo ========================================
+echo.
+echo 请按 Win+R，输入 cmd，回车
+echo 在打开的黑色窗口里，复制粘贴以下命令：
+echo.
+echo ========================================
+echo.
+echo cd /d d:\乱七八糟\ai-cache-cleaner
+echo.
+echo 诊断工具不闪退版.bat
+echo.
+echo ========================================
+echo.
+echo 或者如果上面的不行，试这个：
+echo.
+echo cd /d d:\乱七八糟\ai-cache-cleaner
+echo py test.py
+echo.
+echo ========================================
+echo.
+pause
